@@ -1,0 +1,35 @@
+package application;
+
+import javax.swing.JOptionPane;
+
+import dao.ClientMapDAO;
+
+public class Program {
+
+	public static void main(String[] args) {
+		ClientMapDAO cp = new ClientMapDAO();
+
+		String option = JOptionPane.showInputDialog(null,
+				"Digite 1 para cadastro, 2 para consultar, 3 para exclusão, 4 para alteração ou 5 para sair",
+				"Green dinner", JOptionPane.INFORMATION_MESSAGE);
+
+		while(isOptionValid(option)) {
+			if("".equals(option)) {
+				exit();
+			}
+		}
+	}
+
+	private static void exit() {
+		String clientesCadastrados = "";
+        for (Cliente cliente : iClienteDAO.buscarTodos()) {
+            clientesCadastrados += cliente.toString() + "\n";
+        }
+	}
+
+	private static boolean isOptionValid(String option) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+}

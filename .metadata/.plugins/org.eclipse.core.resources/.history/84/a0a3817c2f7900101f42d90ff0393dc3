@@ -1,0 +1,50 @@
+package domain;
+
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
+
+import dao.IClient;
+
+public class ClientMapDAO implements IClient {
+	
+	private Map<Long, Client> map = new HashMap<>();
+	
+	public ClientMapDAO() {
+	}
+
+	public Map<Long, Client> getMap() {
+		return map;
+	}
+
+	@Override
+	public Boolean register(Client client) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void delete(Long cpf) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void toggle(Client client) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public Client consult(Long cpf) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Collection<Client> searchAll() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

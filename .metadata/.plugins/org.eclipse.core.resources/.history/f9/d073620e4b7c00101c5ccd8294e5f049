@@ -1,0 +1,86 @@
+package application;
+
+import javax.swing.JOptionPane;
+
+import dao.ClientMapDAO;
+import dao.IClientDAO;
+import domain.Client;
+
+public class Program {
+
+	private static IClientDAO iClientDAO;
+	
+	public static void main(String[] args) {
+		
+		iClientDAO  = new ClientMapDAO();
+
+		String option = JOptionPane.showInputDialog(null,
+				"Digite 1 para cadastro, 2 para consultar, 3 para exclusão, 4 para alteração ou 5 para sair",
+				"Green dinner", JOptionPane.INFORMATION_MESSAGE);
+
+		while(!isOptionValid(option)) {
+			if("".equals(option)) {
+				exit();
+			}
+			 option = JOptionPane.showInputDialog(null,
+	                    "Opção inválida digite 1 para cadastro, 2 para consulta, 3 para cadastro, 4 para alteração ou 5 para sair",
+	                    "Green dinner", JOptionPane.INFORMATION_MESSAGE);
+		}
+	}
+	
+	private static void cadastrar(String guiven) {
+        String[] dadosSeparados = guiven.split(",");
+        //Tentar validar se todos os campos estão preenchidos.
+        
+        Client client = new Client(dadosSeparados[0],dadosSeparados[1],dadosSeparados[2],dadosSeparados[3],dadosSeparados[4],dadosSeparados[5],dadosSeparados[6]);
+        Boolean isCadastrado = iClientDAO.register(client);
+        if (isCadastrado) {
+            JOptionPane.showMessageDialog(null, "Cliente cadastrado com sucesso ", "Sucesso",JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            JOptionPane.showMessageDialog(null, "Cliente já se encontra cadastrado", "Erro",JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+	
+	
+	 private static boolean isConsult(String option) {
+	        if ("2".equals(option)) {
+	            return true;
+	        }
+	        return false;
+	    }
+
+	
+	private static void exit() {
+		JOptionPane.showMessageDialog(null, "Até logo: ", "Sair",JOptionPane.INFORMATION_MESSAGE);
+        System.exit(0);
+	}
+
+	private static boolean isOptionValid(String option) {
+		if ("1".equals(option) || "2".equals(option)
+                || "3".equals(option) || "4".equals(option) || "5".equals(option)) {
+            return true;
+        }
+        return false;
+	}
+	
+	 private static boolean isRegister(String option) {
+	        if ("1".equals(option)) {
+	            return true;
+	        }
+	        return false;
+	    }
+	 
+	 private static boolean isOptionExit(String option) {
+	        if ("5".equals(option)) {
+	            return true;
+	        }
+	        return false;
+	    }
+	 
+	 private static boolean isOptoinRegister(String option) {
+	        if ("1".equals(option)) {
+	            return true;
+	        }
+	        return false;
+	    }
+}
